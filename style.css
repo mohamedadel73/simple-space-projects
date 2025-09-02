@@ -1,0 +1,151 @@
+body {
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  background: #000;
+  color: white;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  animation: twinkle 5s linear infinite;
+  z-index: -1;
+}
+
+
+@keyframes twinkle {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+h1 {
+  margin: 20px 0;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.solar-system {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.planet {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 15px;
+  transition: 0.3s;
+  animation: float 6s ease-in-out infinite;
+}
+
+.planet:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05) rotateY(10deg);
+  box-shadow: 0 0 15px #0ff;
+}
+
+.planet img {
+  width: 120px;
+  margin: 10px 0;
+  animation: spin 10s linear infinite;
+    border-radius: 60%;
+  background: transparent;
+  
+  mix-blend-mode: screen; 
+}
+
+
+
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.shooting-star {
+  position: fixed;
+  top: -10px;
+  left: 50%;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(-45deg, white, transparent);
+  opacity: 0;
+  transform: rotate(45deg);
+  animation: shoot 5s linear infinite;
+}
+
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-500px, 500px) rotate(45deg);
+  }
+}
+footer {
+  margin: 20px 0;
+  font-size: 0.9em;
+  color: #aaa;
+    animation: fadeIn 2s ease-in-out;
+    
+    animation-fill-mode: forwards;
+    
+}
+
+#playBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0ff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #0ff;
+  transition: background 0.3s, transform 0.3s;
+}
+button {
+  
+  
+  bottom: 40px;
+  background: #0ff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 0 10px #0ff;
+  transition: background 0.3s, transform 0.3s;
+}
+button:hover {
+  background: #0cc;
+  transform: scale(1.1);
+}
+
+
